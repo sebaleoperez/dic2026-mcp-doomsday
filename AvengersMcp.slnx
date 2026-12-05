@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AvengersMcp.Cliente/AvengersMcp.Cliente.csproj" />
+  <Project Path="AvengersMcp/AvengersMcp.csproj" />
+</Solution>

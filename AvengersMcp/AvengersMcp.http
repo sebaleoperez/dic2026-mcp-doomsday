@@ -1,0 +1,86 @@
+# MCP "a mano": así se ve el protocolo 2026-07-28 por Streamable HTTP.
+# Levanta el servidor con:  dotnet run --project AvengersMcp
+
+@mcp = http://localhost:5000/mcp
+@version = 2026-07-28
+
+### 1) ¿Qué sabe hacer este servidor? (discovery-first, sin initialize)
+POST {{mcp}}
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: {{version}}
+Mcp-Method: tools/list
+
+{
+  "jsonrpc": "2.0", "id": 1, "method": "tools/list",
+  "params": { "_meta": {
+    "io.modelcontextprotocol/protocolVersion": "{{version}}",
+    "io.modelcontextprotocol/clientCapabilities": {},
+    "io.modelcontextprotocol/clientInfo": { "name": "http-file", "version": "1.0" }
+  } }
+}
+
+### 2) Llamar una tool. Los headers Mcp-Method / Mcp-Name / Mcp-Param-* permiten rutear sin abrir el JSON
+POST {{mcp}}
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: {{version}}
+Mcp-Method: tools/call
+Mcp-Name: escanear_multiverso
+Mcp-Param-Universo: Tierra-616
+
+{
+  "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+  "params": {
+    "name": "escanear_multiverso",
+    "arguments": { "universo": "Tierra-616" },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "{{version}}",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": { "name": "http-file", "version": "1.0" }
+    }
+  }
+}
+
+### 3) Header que no coincide con el body → error -32020 (HeaderMismatch)
+POST {{mcp}}
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: {{version}}
+Mcp-Method: tools/call
+Mcp-Name: escanear_multiverso
+Mcp-Param-Universo: Tierra-828
+
+{
+  "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+  "params": {
+    "name": "escanear_multiverso",
+    "arguments": { "universo": "Tierra-616" },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "{{version}}",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": { "name": "http-file", "version": "1.0" }
+    }
+  }
+}
+
+### 4) Una tool que necesita input del usuario → responde "input_required" (MRTR)
+POST {{mcp}}
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: {{version}}
+Mcp-Method: tools/call
+Mcp-Name: desplegar_escuadron
+
+{
+  "jsonrpc": "2.0", "id": 4, "method": "tools/call",
+  "params": {
+    "name": "desplegar_escuadron",
+    "arguments": { "incursionId": "inc-005", "heroes": ["thor", "loki", "magneto"] },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "{{version}}",
+      "io.modelcontextprotocol/clientCapabilities": { "elicitation": { "form": {} } },
+      "io.modelcontextprotocol/clientInfo": { "name": "http-file", "version": "1.0" }
+    }
+  }
+}

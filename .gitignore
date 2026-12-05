@@ -1,0 +1,20 @@
+# Compilación y pruebas de .NET
+**/bin/
+**/obj/
+**/TestResults/
+
+# Configuración local y secretos
+.mcp.json
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.key
+*.pfx
+*.p12
+
+# Archivos de usuario y del sistema
+.vs/
+*.user
+*.suo
+.DS_Store

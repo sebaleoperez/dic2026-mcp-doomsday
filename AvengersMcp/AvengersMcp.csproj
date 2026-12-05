@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Proyecto creado con:  dotnet new mcpserver -n AvengersMcp -t remote
+    (en .NET 11 el template viene incluido en el SDK)
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AvengersMcp</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Incluye ModelContextProtocol (hosting + stdio) y el transporte Streamable HTTP -->
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.1.0" />
+  </ItemGroup>
+
+</Project>
